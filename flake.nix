@@ -5,14 +5,19 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.5.0";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.orgsite.follows = "orgsite";
+    };
+
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     cl-weave = {
       url = "github:nerima-lisp/cl-weave/v1.3.0";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.cl-nix-forge.follows = "cl-nix-forge";
       inputs.paredit-cli.follows = "paredit-cli";
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
@@ -32,7 +37,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.cl-weave.follows = "cl-weave";
       inputs.paredit-cli.follows = "paredit-cli";
-      inputs.cl-nix-forge.follows = "cl-nix-forge";
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
 
@@ -40,7 +44,6 @@
       url = "github:nerima-lisp/cl-host-kit/v0.3.1";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.cl-weave.follows = "cl-weave";
-      inputs.cl-nix-forge.follows = "cl-nix-forge";
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
 
@@ -50,14 +53,12 @@
       inputs.cl-weave.follows = "cl-weave";
       inputs.cl-prolog-kit.follows = "cl-prolog-kit";
       inputs.cl-host-kit.follows = "cl-host-kit";
-      inputs.cl-nix-forge.follows = "cl-nix-forge";
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
 
     cl-date-kit = {
       url = "github:nerima-lisp/cl-date-kit/v1.0.0";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.cl-nix-forge.follows = "cl-nix-forge";
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
 
@@ -67,7 +68,6 @@
       inputs.cl-boundary-kit.follows = "cl-boundary-kit";
       inputs.cl-date-kit.follows = "cl-date-kit";
       inputs.cl-weave.follows = "cl-weave";
-      inputs.cl-nix-forge.follows = "cl-nix-forge";
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
 
@@ -78,7 +78,6 @@
       inputs.cl-concurrent-kit.follows = "cl-concurrent-kit";
       inputs.cl-date-kit.follows = "cl-date-kit";
       inputs.cl-weave.follows = "cl-weave";
-      inputs.cl-nix-forge.follows = "cl-nix-forge";
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
   };
@@ -88,6 +87,7 @@
       self,
       nixpkgs,
       cl-nix-forge,
+      orgsite,
       cl-weave,
       paredit-cli,
       cl-boundary-kit,
@@ -130,6 +130,7 @@
       ];
 
       docs.root = ./docs;
+      docs.orgsite = orgsite;
 
       timeoutSeconds = 120;
       treefmt.evalModule = treefmt-nix.lib.evalModule;

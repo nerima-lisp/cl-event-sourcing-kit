@@ -1,0 +1,23 @@
+#+TITLE: cl-event-sourcing-kit
+#+DESCRIPTION: Domain-independent event sourcing protocol for Common Lisp
+#+SITE_URL: https://nerima-lisp.github.io/cl-event-sourcing-kit/
+#+REPO_URL: https://github.com/nerima-lisp/cl-event-sourcing-kit
+
+- [[file:src/index.org][Home]]
+- [[file:src/getting-started.org][Getting started]]
+- Guide
+  - [[file:src/guide/core-concepts.org][Core concepts]]
+  - [[file:src/guide/event-store.org][Event store]]
+  - [[file:src/guide/replay-and-staging.org][Replay and staging]]
+  - [[file:src/guide/projections.org][Projections]]
+  - [[file:src/guide/durable-runtime.org][Durable runtime]]
+  - [[file:src/guide/recipes.org][Recipes]]
+- Reference
+  - [[file:src/reference/api.org][API]]
+  - [[file:src/reference/architecture.org][Architecture]]
+  - [[file:src/reference/compatibility.org][Compatibility]]
+- Project
+  - [[file:src/project/capability-matrix.org][Capability matrix]]
+  - [[file:src/project/development.org][Development]]
+  - [[file:src/project/scope.org][Scope]]
+  - [[file:src/project/roadmap.org][Roadmap]]
